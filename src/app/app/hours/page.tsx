@@ -6,7 +6,7 @@ import { getOrg, getSession } from "@/lib/db";
 import { byVolunteer, sumHours, type HoursEntry } from "@/lib/hours";
 import { loadEntries } from "@/lib/hoursData";
 import { parseRange, presets } from "@/lib/range";
-import { fmtDate, fmtTime } from "@/lib/time";
+import { fmtDate, fmtTime, utcToZonedInputs } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Hours | CivicKettle" };
 export const dynamic = "force-dynamic";
@@ -25,6 +25,12 @@ export default async function HoursPage({
   const range = parseRange(q.from, q.to, tz);
   const entries = await loadEntries(session, org, range.startIso, range.endIso);
   const here = `/app/hours?from=${range.from}&to=${range.to}`;
+
+  // Hours from before these dates that nobody has approved yet. Without this,
+  // an event on the 30th disappears from view on the 1st.
+  const yearBefore = new Date(new Date(range.startIso).getTime() - 365 * 86400_000).toISOString();
+  const earlier = (await loadEntries(session, org, yearBefore, range.startIso)).filter((e) => e.hours !== null && !e.approved);
+  const earlierFrom = earlier.length > 0 ? utcToZonedInputs(earlier.map((e) => e.shift.starts_at).sort()[0], tz).date : null;
   // Zero when database step 12 hasn't been run yet.
   const { count: waitingCount } = await session.supabase.from("hours_letters").select("id", { count: "exact", head: true }).eq("org_id", org.id).eq("status", "requested");
   const lettersWaiting = waitingCount ?? 0;
@@ -95,6 +101,13 @@ export default async function HoursPage({
       </div>
 
       {q.error && <p className="ap-error ap-error-top">{decodeURIComponent(q.error)}</p>}
+
+      {earlierFrom && (
+        <p className="ap-hint">
+          {fmtHours(sumHours(earlier))} from before these dates {earlier.length === 1 ? "is" : "are"} still waiting for approval.{" "}
+          <a href={`/app/hours?from=${earlierFrom}&to=${range.to}`}>Show them</a>
+        </p>
+      )}
 
       <form className="ap-range" method="get" action="/app/hours">
         <label>From<input type="date" name="from" defaultValue={range.from} /></label>

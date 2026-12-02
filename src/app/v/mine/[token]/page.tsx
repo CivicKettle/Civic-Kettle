@@ -117,6 +117,13 @@ export default async function MyShiftsPage({
           </div>
         )}
 
+        {data.letters && data.letters.length === 0 && (data.pastShifts > 0 || upcoming.some((r) => r.signup.checked_in_at)) && (
+          <div className="pv-card pv-fields pv-letters" id="letters">
+            <h2 className="pv-h2">Hours letter</h2>
+            <p className="pv-muted">Once {org.name} approves your hours, you can ask here for a letter confirming them. Nothing is approved yet. A stay of only a few minutes rounds down to zero hours and does not count.</p>
+          </div>
+        )}
+
         <div className="pv-mine-more">
           {data.pastShifts > 0 && <p>So far with {org.name}: {data.pastShifts} {data.pastShifts === 1 ? "shift" : "shifts"}, {fmtHours(data.pastHours)}.</p>}
           {upcoming.length > 0 && <a className="pv-link" href={`/o/${org.slug}`}>See everything {org.name} needs help with</a>}

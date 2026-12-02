@@ -94,7 +94,10 @@ export default async function CheckinPage({
                     </>
                   )}
                   {a.state === "done" && (
-                    <p className="pv-note">{fmtTime(a.inAt, tz)} to {fmtTime(a.outAt, tz)} · {fmtHours(a.hours)} logged{a.auto ? " (closed at the end of the shift)" : ""}. {org.name} appreciates it.</p>
+                    <>
+                      <p className="pv-note">{fmtTime(a.inAt, tz)} to {fmtTime(a.outAt, tz)} · {fmtHours(a.hours)} logged{a.auto ? " (closed at the end of the shift)" : ""}. {org.name} appreciates it.</p>
+                      {s.email && s.cancel_token && <a className="pv-link" href={`/v/mine/${s.cancel_token}#letters`}>See my hours or ask for an hours letter</a>}
+                    </>
                   )}
                 </div>
               );
