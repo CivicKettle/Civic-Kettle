@@ -34,7 +34,9 @@ export default async function CancelPage() {
           {trial ? (
             <>
               <p>
-                {trial.state === "active"
+                {trial.state === "pilot"
+                  ? `${org.name} is in the free pilot, which runs through ${trial.endsOn}.`
+                  : trial.state === "active"
                   ? `${org.name} is on the free trial, with ${trial.daysLeft} day${trial.daysLeft === 1 ? "" : "s"} left.`
                   : `The free trial for ${org.name} ended on ${trial.endsOn}.`}{" "}
                 You have not given us a card, so you are not being charged and you cannot be charged.
