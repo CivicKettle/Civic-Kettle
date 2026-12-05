@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, LOCATION } from "@/lib/contact";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, LOCATION, OPERATOR } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | CivicKettle",
@@ -9,9 +9,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage kicker="Privacy" title="Privacy Policy" updated="November 14, 2026">
+    <LegalPage kicker="Privacy" title="Privacy Policy" updated="December 4, 2026">
       <p className="ck-legal-lead">
         CivicKettle helps community organizations sign up volunteers, remind them, check them in, and count their hours. This page explains what information that takes and what happens to it.
+      </p>
+      <p>
+        CivicKettle is operated by {OPERATOR}, based in {LOCATION}. In this policy, &quot;CivicKettle,&quot; &quot;we&quot; and &quot;us&quot; mean {OPERATOR}, who is responsible for the information described here.
       </p>
 
       <div className="ck-legal-short">
@@ -88,7 +91,7 @@ export default function PrivacyPage() {
       <p>If this policy changes in a way that matters, we&apos;ll update the date at the top and tell coordinators by email before the change takes effect.</p>
 
       <h2>Contact</h2>
-      <p>CivicKettle is based in {LOCATION}.<br />Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />Call or text <a href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</a></p>
+      <p>CivicKettle is operated by {OPERATOR}, {LOCATION}.<br />Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />Call or text <a href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</a></p>
     </LegalPage>
   );
 }

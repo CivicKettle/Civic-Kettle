@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { TRIAL_DAYS } from "@/lib/pricing";
+import { OPERATOR } from "@/lib/contact";
+import { PILOT_UNTIL, TRIAL_DAYS } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Terms of Use | CivicKettle",
@@ -8,12 +9,16 @@ export const metadata: Metadata = {
 };
 
 const CONTACT = "civickettle@gmail.com";
+const PILOT_DAY = new Date(`${PILOT_UNTIL}T12:00:00-08:00`).toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", year: "numeric", month: "long", day: "numeric" });
 
 export default function TermsPage() {
   return (
-    <LegalPage kicker="Terms" title="Terms of Use" updated="November 11, 2026">
+    <LegalPage kicker="Terms" title="Terms of Use" updated="December 4, 2026">
       <p className="ck-legal-lead">
         These terms cover the CivicKettle website and the volunteer sign-up, reminder, check-in and hours tools that run on it. By using CivicKettle, as a coordinator or as a volunteer, you agree to them. If you don&apos;t agree, please don&apos;t use it.
+      </p>
+      <p>
+        CivicKettle is operated by {OPERATOR}, based in Orange County, California. In these terms, &quot;CivicKettle,&quot; &quot;we&quot; and &quot;us&quot; mean {OPERATOR}.
       </p>
 
       <h2>What CivicKettle is</h2>
@@ -29,7 +34,8 @@ export default function TermsPage() {
 
       <h2>Cost</h2>
       <p>
-        Volunteers never pay to use CivicKettle. A new organization can use CivicKettle free for {TRIAL_DAYS} days. After that it costs $19 a month.
+        Volunteers never pay to use CivicKettle. During the pilot, which runs through {PILOT_DAY}, CivicKettle is free for every organization.
+        Outside the pilot, a new organization can use CivicKettle free for {TRIAL_DAYS} days. After that it costs $19 a month, or $150 a year.
         Nothing is charged automatically: we don&apos;t ask for a card to start, and an organization is not charged unless it has agreed to continue.
       </p>
 
@@ -87,7 +93,7 @@ export default function TermsPage() {
       <p>These terms are governed by the laws of the State of California, USA.</p>
 
       <h2>Contact</h2>
-      <p>CivicKettle is based in Orange County, California.<br />Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a><br />Call or text <a href="tel:+19492593625">(949) 259-3625</a></p>
+      <p>CivicKettle is operated by {OPERATOR}, Orange County, California.<br />Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a><br />Call or text <a href="tel:+19492593625">(949) 259-3625</a></p>
     </LegalPage>
   );
 }
