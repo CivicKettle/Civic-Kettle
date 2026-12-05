@@ -58,6 +58,7 @@ export default async function SetupPage({ searchParams }: { searchParams: Promis
             </select>
             {needsPassword && passwordFields}
             {error && <p className="ap-error">{decodeURIComponent(error)}</p>}
+            <p className="ap-muted">By creating a workspace you agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
             <button className="ck-button" type="submit">Create workspace <span aria-hidden="true">↗</span></button>
           </form>
         ) : (

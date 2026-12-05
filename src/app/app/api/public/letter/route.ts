@@ -22,6 +22,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.redirect(url, { status: 303 });
   };
   if (!name || name.length > 80) return back("error", "Pick whose letter you want.");
+  // The public check page shows the name and hours, so the request only counts with this box ticked.
+  if (String(form.get("agree") || "") !== "yes") return back("error", "Tick the box to confirm you understand who can see the letter.");
 
   const admin = createAdminClient();
   const base = await loadSignupByCancelToken(token);

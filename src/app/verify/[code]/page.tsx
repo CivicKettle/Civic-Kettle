@@ -66,17 +66,7 @@ export default async function VerifyLetterPage({ params }: { params: Promise<{ c
                 <div><dt>Dates</dt><dd>{when(letter.first_date) === when(letter.last_date) ? when(letter.first_date) : `${when(letter.first_date)} to ${when(letter.last_date)}`}</dd></div>
                 <div><dt>Approved by</dt><dd>{letter.signer_name}{letter.signer_title ? `, ${letter.signer_title}` : ""}, on {when(letter.decided_at)}</dd></div>
               </dl>
-              <p className="pv-muted">If the paper or PDF you were given says anything different from this page, go by this page.</p>
-            </div>
-            <div className="pv-card">
-              <table className="pv-table">
-                <thead><tr><th>Date</th><th>Event</th><th className="n">Hours</th></tr></thead>
-                <tbody>
-                  {letter.lines.map((l, i) => (
-                    <tr key={i}><td>{when(l.date)}</td><td>{l.title}<span className="s">{l.shift}</span></td><td className="n">{l.hours}</td></tr>
-                  ))}
-                </tbody>
-              </table>
+              <p className="pv-muted">If the paper or PDF you were given says anything different from this page, go by this page. The shift-by-shift list is on the letter itself.</p>
             </div>
             <a className="pv-button" href={`/verify/${letter.code}/pdf`}>Download the letter (PDF)</a>
           </>

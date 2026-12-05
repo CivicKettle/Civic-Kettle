@@ -108,6 +108,9 @@ export default async function MyShiftsPage({
                     <form action="/app/api/public/letter" method="post">
                       <input type="hidden" name="token" value={token} />
                       <input type="hidden" name="name" value={l.name} />
+                      <label className="pv-check">
+                        <input type="checkbox" name="agree" value="yes" required /> I understand that anyone I give this letter to can use its code to see this name, the hours and the dates online. If the volunteer is under 18, I am their parent or guardian.
+                      </label>
                       <button className={l.state === "approved" ? "pv-link" : "pv-button"} type="submit">{l.state === "approved" ? "Ask for an updated letter" : "Ask for my hours letter"}</button>
                     </form>
                   </>

@@ -2180,4 +2180,4 @@ input::placeholder, textarea::placeholder { color: #7a8076; }
 .pv-letter-row:first-of-type { padding-top: 0; border-top: 0; }
 .pv-letter-row p { margin: 0; }
 .pv-h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
-.pv-letter-row form { display: grid; }
+.pv-letter-row form { display: grid; gap: 10px; }
