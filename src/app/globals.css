@@ -2181,3 +2181,10 @@ input::placeholder, textarea::placeholder { color: #7a8076; }
 .pv-letter-row p { margin: 0; }
 .pv-h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 .pv-letter-row form { display: grid; gap: 10px; }
+
+/* Agreement lines */
+.pv-agree { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ck-ink, #252b25); }
+.pv-agree a { color: inherit; font-weight: 600; text-underline-offset: 2px; }
+.ap-check { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-size: 14px; line-height: 1.45; font-weight: 400; }
+.ap-check input { width: 18px; height: 18px; margin-top: 2px; }
+.ap-check a { color: inherit; font-weight: 600; }

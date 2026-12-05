@@ -72,8 +72,9 @@ export default function SignupForm({ token, shifts, tz, error, prefillShift }: P
                 </>
               )}
               {error && <p className="pv-error">{decodeURIComponent(error)}</p>}
+              <p className="pv-agree">By signing up you agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
               <button className="pv-button" type="submit">{joiningWaitlist ? "Join the waiting list" : "Sign me up"}</button>
-              <p className="pv-fine">{joiningWaitlist ? "An email confirms you're on the waiting list." : "A confirmation email arrives right away, with a link to cancel if plans change."} Reminders come the day before and the morning of. No account needed. By signing up you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+              <p className="pv-fine">{joiningWaitlist ? "An email confirms you're on the waiting list." : "A confirmation email arrives right away, with a link to cancel if plans change."} Reminders come the day before and the morning of. No account needed.</p>
             </div>
           )}
         </>

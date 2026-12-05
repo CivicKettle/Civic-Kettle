@@ -5,6 +5,7 @@ import { deliver, loadParts } from "@/lib/emails/deliver";
 import type { Signup } from "@/lib/db";
 import { clientIp, withinLimits } from "@/lib/rateLimit";
 import { DEVICE_COOKIE, addTokens, deviceCookieOptions, parseTokens } from "@/lib/device";
+import { AGREED_VERSION } from "@/lib/legal";
 
 export const dynamic = "force-dynamic";
 
@@ -94,21 +95,24 @@ export async function POST(request: NextRequest) {
   // A full shift takes people onto its waiting list instead of turning them away.
   const status: Signup["status"] = (count ?? 0) >= shift.capacity ? "waitlist" : "confirmed";
 
-  const { data: created, error } = await admin
-    .from("signups")
-    .insert({
-      event_id: ev.id,
-      shift_id: shift.id,
-      volunteer_name: name,
-      phone,
-      email,
-      is_minor: isMinor,
-      guardian_name: isMinor ? guardianName : null,
-      guardian_phone: isMinor ? guardianPhone : null,
-      status,
-    })
-    .select("id,cancel_token")
-    .single();
+  const row = {
+    event_id: ev.id,
+    shift_id: shift.id,
+    volunteer_name: name,
+    phone,
+    email,
+    is_minor: isMinor,
+    guardian_name: isMinor ? guardianName : null,
+    guardian_phone: isMinor ? guardianPhone : null,
+    status,
+  };
+  // The agreement record needs database step 13. Until it has been run, the
+  // sign-up is saved without it so nobody is turned away.
+  const agreed = { terms_version: AGREED_VERSION, guardian_consent_at: isMinor ? new Date().toISOString() : null };
+  let { data: created, error } = await admin.from("signups").insert({ ...row, ...agreed }).select("id,cancel_token").single();
+  if (error && (error.code === "PGRST204" || error.code === "42703" || /terms_version|guardian_consent_at/.test(error.message))) {
+    ({ data: created, error } = await admin.from("signups").insert(row).select("id,cancel_token").single());
+  }
   if (error || !created) {
     // Before the waiting-list database update, a full shift can only refuse.
     return go(request, back, status === "waitlist" ? "That shift is full. Pick another if you can." : "Something went wrong saving your sign-up. Try again.");

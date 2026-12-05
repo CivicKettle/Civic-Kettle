@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { AGREED_VERSION } from "@/lib/legal";
 import { getOrg, getSession, slugify } from "@/lib/db";
 import { TIME_ZONES } from "@/lib/time";
 import { notifyNewOrg } from "@/lib/notify";
@@ -28,6 +29,9 @@ export async function POST(request: NextRequest) {
     if (name.length > 80) return back(request, "/app/setup", "That name is too long. Use 80 characters or fewer.");
     const existing = await getOrg(session);
     if (existing) return back(request, "/app/dashboard");
+    if (String(form.get("agree") || "") !== "yes") {
+      return back(request, "/app/setup", "Tick the box to agree to the Terms of Use and Privacy Policy before creating a workspace.");
+    }
 
     // A new account chooses its password here, before the workspace is made.
     if (!session.hasPassword) {
@@ -41,11 +45,12 @@ export async function POST(request: NextRequest) {
     const base = slugify(name);
     for (let attempt = 0; attempt < 5; attempt++) {
       const slug = attempt === 0 ? base : `${base}-${Math.random().toString(36).slice(2, 6)}`;
-      const { error } = await session.supabase.rpc("create_organization", {
-        p_name: name,
-        p_slug: slug,
-        p_time_zone: timeZone,
-      });
+      // Records the agreement with the workspace. Before database step 13 the
+      // database doesn't know that fourth part yet, so it is left off.
+      let { error } = await session.supabase.rpc("create_organization", { p_name: name, p_slug: slug, p_time_zone: timeZone, p_terms_version: AGREED_VERSION });
+      if (error && (error.code === "PGRST202" || /p_terms_version|could not find the function/i.test(error.message))) {
+        ({ error } = await session.supabase.rpc("create_organization", { p_name: name, p_slug: slug, p_time_zone: timeZone }));
+      }
       if (!error) {
         await notifyNewOrg({ name, timeZone }, session.email);
         return back(request, "/app/dashboard");

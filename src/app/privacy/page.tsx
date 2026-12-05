@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           <li><strong>We collect what a sign-up sheet needs.</strong> A name, an email, the shift, and when someone checked in and out.</li>
           <li><strong>Among organizations, only the one you signed up with sees it.</strong> The companies that run our systems, and anyone you give an hours letter to, are covered below.</li>
           <li><strong>We never sell it or use it for ads.</strong> There are no advertising trackers anywhere on CivicKettle.</li>
-          <li><strong>No analytics or advertising trackers on volunteer pages.</strong> One cookie remembers your sign-up so check-in takes one tap, and that is all it does.</li>
+          <li><strong>No analytics or advertising trackers on volunteer pages.</strong> The only cookie a volunteer gets remembers their sign-up so check-in takes one tap. Coordinators get one more, to stay signed in.</li>
           <li><strong>You can stop emails or have your information deleted.</strong> Every email has the link, and you can write to us at any time.</li>
         </ul>
       </div>
@@ -47,9 +47,9 @@ export default function PrivacyPage() {
 
       <h2>Who can see it</h2>
       <ul>
-        <li><strong>The organization you signed up with.</strong> Its coordinators see your sign-up, contact details, attendance and hours. When you sign up, that organization decides how it uses the information, and its email address is at the bottom of every sign-up page and every email.</li>
+        <li><strong>The organization you signed up with.</strong> Its coordinators see your sign-up, contact details, attendance and hours. Each organization agrees in our Terms of Use to use volunteers&apos; contact details only for its volunteer work. What it does with information outside CivicKettle is up to its own practices, and its email address is at the bottom of every sign-up page and every email.</li>
         <li><strong>The companies that run our systems</strong>, only so they can provide them: Supabase (database and sign-in), Vercel (website hosting), Resend (email delivery), GitHub (a private nightly backup copy of the database), Google (the Gmail inbox where messages sent to us arrive) and PostHog (visit counts, described below). They may process information in the United States and other countries where they operate.</li>
-        <li><strong>Anyone you give an hours letter to.</strong> If you ask for a letter confirming your hours and the organization approves it, the letter carries a code. A person who has that code can open a page showing your name, the organization, your hours and the dates, so they can check the letter is real. Anyone who has the code can open that page, so give the letter only to people you want to see it. The code is twelve random characters and the page is kept out of search engines, so it cannot be found by guessing or searching. Before a letter is requested, the person asking is told this and has to agree. The organization can cancel a letter at any time.</li>
+        <li><strong>Anyone you give an hours letter to.</strong> If you ask for a letter confirming your hours and the organization approves it, the letter carries a code. A person who has that code can open a page showing your name, the organization, your hours and the dates, so they can check the letter is real. Anyone who has the code can open that page, so give the letter only to people you want to see it. The code is twelve random characters and the page is kept out of search engines, so it cannot be found by guessing or searching. Before a letter is requested, the person asking is told this and has to agree. For a volunteer under 18, the person asking must be the parent or guardian. The organization can cancel a letter at any time.</li>
         <li><strong>Authorities</strong>, if the law requires it.</li>
       </ul>
       <p>We don&apos;t sell or rent personal information, we don&apos;t show ads, and we don&apos;t use volunteer contact details to promote anything.</p>

@@ -58,7 +58,10 @@ export default async function SetupPage({ searchParams }: { searchParams: Promis
             </select>
             {needsPassword && passwordFields}
             {error && <p className="ap-error">{decodeURIComponent(error)}</p>}
-            <p className="ap-muted">By creating a workspace you agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+            <label className="ap-check">
+              <input type="checkbox" name="agree" value="yes" required />
+              <span>I have read and agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>, and I am authorized to accept them for my organization.</span>
+            </label>
             <button className="ck-button" type="submit">Create workspace <span aria-hidden="true">↗</span></button>
           </form>
         ) : (
