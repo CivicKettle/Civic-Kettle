@@ -44,7 +44,7 @@ export default function PrivacyPage() {
       <h2>Who can see it</h2>
       <ul>
         <li><strong>The organization you signed up with.</strong> Its coordinators see your sign-up, contact details, attendance and hours. When you sign up, that organization decides how it uses the information, and its email address is at the bottom of every sign-up page and every email.</li>
-        <li><strong>The companies that run our systems</strong>, only so they can provide them: Supabase (database and sign-in), Vercel (website hosting), Resend (email delivery) and PostHog (visit counts, described below). They may process information in the United States and other countries where they operate.</li>
+        <li><strong>The companies that run our systems</strong>, only so they can provide them: Supabase (database and sign-in), Vercel (website hosting), Resend (email delivery), GitHub (a private nightly backup copy of the database) and PostHog (visit counts, described below). They may process information in the United States and other countries where they operate.</li>
         <li><strong>Anyone you give an hours letter to.</strong> If you ask for a letter confirming your hours and the organization approves it, the letter carries a code. A person who has that code can open a page showing your name, the organization, your hours and the dates, so they can check the letter is real. Nobody can find that page without the code, and the organization can cancel a letter.</li>
         <li><strong>Authorities</strong>, if the law requires it.</li>
       </ul>
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
       <h2>How long we keep it</h2>
       <p>
         Sign-ups, attendance and hours are kept for as long as the organization uses CivicKettle, because organizations often report volunteer hours for past years.
-        Information is deleted when the organization asks, when you ask, or when an organization closes its workspace. Copies in our providers&apos; backups clear on their normal schedule.
+        Information is deleted when the organization asks, when you ask, or when an organization closes its workspace. A nightly backup copy of the database is kept for up to 90 days, so deleted information can remain in those copies for that long before it is gone for good.
       </p>
 
       <h2>Your choices</h2>
