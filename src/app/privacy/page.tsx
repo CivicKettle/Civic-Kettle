@@ -34,17 +34,21 @@ export default function PrivacyPage() {
         <div role="row"><span role="cell"><strong>Volunteers</strong></span><span role="cell">Name and email. A mobile number if you choose to give one.</span><span role="cell">To hold your spot and send your confirmation and reminders.</span></div>
         <div role="row"><span role="cell" /><span role="cell">The shifts you signed up for, whether you cancelled, and whether you confirmed you were coming.</span><span role="cell">So the organization knows who to expect.</span></div>
         <div role="row"><span role="cell" /><span role="cell">The times you checked in and out, and the hours that result.</span><span role="cell">So the organization can record and report volunteer hours.</span></div>
-        <div role="row"><span role="cell"><strong>Volunteers under 18</strong></span><span role="cell">That the volunteer is under 18 (no birthdate), plus a parent or guardian&apos;s name, email and consent.</span><span role="cell">So an adult makes the sign-up and receives the emails.</span></div>
+        <div role="row"><span role="cell" /><span role="cell">If you ask for an hours letter: a record of that letter, with your name, email, the hours and dates on it, and its code.</span><span role="cell">So the letter can be issued and later checked.</span></div>
+        <div role="row"><span role="cell"><strong>Volunteers under 18</strong></span><span role="cell">That the volunteer is under 18 (no birthdate), plus a parent or guardian&apos;s name, email and consent, and the adult&apos;s mobile number if they choose to give one.</span><span role="cell">So an adult makes the sign-up and receives the emails.</span></div>
         <div role="row"><span role="cell"><strong>Coordinators</strong></span><span role="cell">Email and password. The password is stored in scrambled form, so nobody at CivicKettle can read it.</span><span role="cell">To sign you in.</span></div>
         <div role="row"><span role="cell" /><span role="cell">Your organization&apos;s name, time zone and contact email, and the events, shifts, notes and messages you create.</span><span role="cell">To run your workspace.</span></div>
+        <div role="row"><span role="cell" /><span role="cell">If you issue hours letters: your organization&apos;s mailing address and phone, and the name and title of the person who approves them.</span><span role="cell">To print on the letter.</span></div>
+        <div role="row"><span role="cell" /><span role="cell">Any feedback note you send us from your workspace.</span><span role="cell">So we can read it and reply.</span></div>
         <div role="row"><span role="cell"><strong>Everyone</strong></span><span role="cell">Short-lived technical logs kept by our hosting provider: IP address, browser type, pages requested.</span><span role="cell">To keep the service working and secure.</span></div>
+        <div role="row"><span role="cell" /><span role="cell">A scrambled record of sign-up, sign-in and similar attempts, made from the connection&apos;s address or the email typed. It can&apos;t be read back, and it is deleted after about two days.</span><span role="cell">To stop automated abuse of the forms.</span></div>
       </div>
-      <p>We don&apos;t collect home addresses, payment details, birthdates or precise location.</p>
+      <p>We don&apos;t collect volunteers&apos; home addresses, anyone&apos;s payment details, birthdates or precise location.</p>
 
       <h2>Who can see it</h2>
       <ul>
         <li><strong>The organization you signed up with.</strong> Its coordinators see your sign-up, contact details, attendance and hours. When you sign up, that organization decides how it uses the information, and its email address is at the bottom of every sign-up page and every email.</li>
-        <li><strong>The companies that run our systems</strong>, only so they can provide them: Supabase (database and sign-in), Vercel (website hosting), Resend (email delivery), GitHub (a private nightly backup copy of the database) and PostHog (visit counts, described below). They may process information in the United States and other countries where they operate.</li>
+        <li><strong>The companies that run our systems</strong>, only so they can provide them: Supabase (database and sign-in), Vercel (website hosting), Resend (email delivery), GitHub (a private nightly backup copy of the database), Google (the Gmail inbox where messages sent to us arrive) and PostHog (visit counts, described below). They may process information in the United States and other countries where they operate.</li>
         <li><strong>Anyone you give an hours letter to.</strong> If you ask for a letter confirming your hours and the organization approves it, the letter carries a code. A person who has that code can open a page showing your name, the organization, your hours and the dates, so they can check the letter is real. Nobody can find that page without the code, and the organization can cancel a letter.</li>
         <li><strong>Authorities</strong>, if the law requires it.</li>
       </ul>
@@ -54,13 +58,13 @@ export default function PrivacyPage() {
       <ul>
         <li><strong>Coordinator sign-in cookie.</strong> Keeps a coordinator signed in.</li>
         <li><strong>Volunteer device memory.</strong> When you sign up, your phone or computer remembers that sign-up for up to a year, so scanning the QR code at an event can check you in with one tap. It holds a private code for each sign-up, not your name or contact details.</li>
-        <li><strong>Visit counts.</strong> On our own website and inside the coordinator workspace, we use PostHog to count page visits so we can see which pages are used. It sets no cookies, does not record clicks, typing or screens, and is not used for advertising. It is switched off on every volunteer page.</li>
+        <li><strong>Visit counts.</strong> On our own website and inside the coordinator workspace, we use PostHog to count page visits, and how many times the sign-up form on our homepage is submitted, so we can see which pages are used. It sets no cookies, does not record what you type or your screen, never receives the email address entered, and is not used for advertising. It is switched off on every volunteer page.</li>
       </ul>
 
       <h2>Emails, and how to stop them</h2>
       <p>
         Every email sent for an organization has a link at the bottom to stop reminders and messages from that organization. It applies straight away, and you can turn emails back on from the same link.
-        You&apos;ll still get a confirmation when you sign up or cancel, because that message is the record of what you did.
+        You&apos;ll still get a confirmation when you sign up or cancel, because that message is the record of what you did, and any email you ask for yourself, such as a check-in link or an hours letter.
       </p>
 
       <h2>Volunteers under 18</h2>
