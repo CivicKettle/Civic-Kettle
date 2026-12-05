@@ -15,7 +15,7 @@ export default function TermsPage() {
   return (
     <LegalPage kicker="Terms" title="Terms of Use" updated="December 4, 2026">
       <p className="ck-legal-lead">
-        These terms cover the CivicKettle website and the volunteer sign-up, reminder, check-in and hours tools that run on it. By using CivicKettle, as a coordinator or as a volunteer, you agree to them. If you don&apos;t agree, please don&apos;t use it.
+        These terms cover the CivicKettle website and the volunteer sign-up, reminder, check-in and hours tools that run on it. By creating a workspace, signing up for a shift, or checking in to an event, you agree to these terms and to the <a href="/privacy">Privacy Policy</a>. The sign-up form and the workspace setup page both say so before you continue. If you don&apos;t agree, please don&apos;t use CivicKettle.
       </p>
       <p>
         CivicKettle is operated by {OPERATOR}, based in Orange County, California. In these terms, &quot;CivicKettle,&quot; &quot;we&quot; and &quot;us&quot; mean {OPERATOR}.
@@ -41,11 +41,12 @@ export default function TermsPage() {
 
       <h2>If you coordinate volunteers</h2>
       <ul>
-        <li>Give accurate information about your organization, and keep your sign-in email secure. You&apos;re responsible for what happens in your workspace.</li>
+        <li>Give accurate information about your organization, and keep your sign-in email and password secure. You&apos;re responsible for what happens in your workspace.</li>
         <li>Use volunteers&apos; contact details only for your volunteer work. Messages you send through CivicKettle should be about your events and shifts, not advertising or fundraising appeals unrelated to them.</li>
         <li>Respect a volunteer&apos;s choice to stop emails. CivicKettle handles this for messages sent through it.</li>
         <li>For volunteers under 18, make sure a parent or guardian has agreed, and follow the child-safety rules and other laws that apply to your organization. CivicKettle records a guardian&apos;s consent to the sign-up; it does not replace your own policies or waivers.</li>
-        <li>Hours in CivicKettle come from check-in and check-out times and from corrections you make. You&apos;re responsible for confirming them before relying on them for reports, school credit, court-ordered service or anything similar.</li>
+        <li>Hours in CivicKettle come from check-in and check-out times and from corrections you make. They show when someone checked in and out, not what they did in between. You&apos;re responsible for confirming them before relying on them for reports, school credit, court-ordered service or anything similar.</li>
+        <li>An hours letter is issued only after you approve it, and it names the person at your organization who approved it. Approve a letter only for hours you are satisfied with, and give a real name and title. You can cancel a letter you issued.</li>
       </ul>
 
       <h2>If you volunteer</h2>
@@ -53,6 +54,7 @@ export default function TermsPage() {
         <li>Give your real name and a working email address.</li>
         <li>Sign up only yourself, or a child you are the parent or guardian of. If you are under 18, a parent or guardian must sign you up.</li>
         <li>If you can&apos;t make a shift, cancel with the link in your confirmation so someone else can take the spot.</li>
+        <li>If you ask for an hours letter, anyone you give it to can use its code to see the name, the organization, the hours and the dates online. For a volunteer under 18, a parent or guardian must be the one who asks.</li>
       </ul>
 
       <h2>What isn&apos;t allowed</h2>
@@ -67,6 +69,13 @@ export default function TermsPage() {
       <p>
         What you put into CivicKettle stays yours. You give us permission to store and process it only as needed to run the service for you. How personal information is handled is described in the <a href="/privacy">Privacy Policy</a>.
         Coordinators can export volunteer lists, event summaries and hours as spreadsheet files from the workspace whenever the service is running.
+      </p>
+
+      <h2>Volunteer information an organization puts in</h2>
+      <p>
+        When an organization uses CivicKettle, we handle its volunteers&apos; information on the organization&apos;s behalf. The organization decides why it collects that information and is responsible for having the right to collect it.
+        We use it only to provide, secure and support the service for that organization. We never sell it or use it for advertising. The companies that help us run the service are named in the <a href="/privacy">Privacy Policy</a>.
+        If we discover a security incident that may have exposed an organization&apos;s volunteer information, we will tell that organization without unreasonable delay. When an organization closes its workspace, we delete its records as the Privacy Policy describes.
       </p>
 
       <h2>Stopping</h2>
@@ -87,7 +96,7 @@ export default function TermsPage() {
       </p>
 
       <h2>Changes to these terms</h2>
-      <p>If these terms change in a way that matters, we&apos;ll update the date at the top and tell coordinators by email before the change takes effect. Using CivicKettle after that means you accept the new terms.</p>
+      <p>If these terms change in a way that matters, we&apos;ll update the date at the top and tell coordinators by email. We do that in advance whenever we can, and promptly afterward when a change is needed for legal or security reasons. Using CivicKettle after that means you accept the new terms.</p>
 
       <h2>Governing law</h2>
       <p>These terms are governed by the laws of the State of California, USA.</p>

@@ -93,7 +93,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2>Changes to this policy</h2>
-      <p>If this policy changes in a way that matters, we&apos;ll update the date at the top and tell coordinators by email before the change takes effect.</p>
+      <p>If this policy changes in a way that matters, we&apos;ll update the date at the top and tell coordinators by email. We do that in advance whenever we can, and promptly afterward when a change is needed for legal or security reasons.</p>
 
       <h2>Contact</h2>
       <p>CivicKettle is operated by {OPERATOR}, {LOCATION}.<br />Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />Call or text <a href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</a></p>
