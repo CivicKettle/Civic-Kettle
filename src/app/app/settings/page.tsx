@@ -69,7 +69,7 @@ export default async function SettingsPage({
         <input type="hidden" name="intent" value="letterhead" />
         <h2 className="ap-h2">Hours letters</h2>
         <p className="ap-muted">
-          Shown on every verified hours letter. The letter says who approved it in plain type and carries a code anyone can check, so no signature picture is stored.
+          Shown on every hours letter. The letter says who approved it in plain type and carries a code anyone can check, so no signature picture is stored.
           There is a blank line on the letter if you want to sign a printed copy by hand.
         </p>
         <label htmlFor="signer_name">Approved by <span>Your name</span></label>

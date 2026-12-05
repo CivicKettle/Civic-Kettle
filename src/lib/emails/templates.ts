@@ -332,7 +332,7 @@ export function buildLetterDeclined(ctx: { orgName: string; name: string; contac
 /** To the coordinator: a volunteer asked for an hours letter. */
 export function buildLetterAsk(ctx: { orgName: string; name: string; hours: string; url: string; siteUrl: string }): { subject: string; html: string; text: string } {
   const body = plainEmail(ctx.orgName, ctx.siteUrl, [
-    `${ctx.name} asked for a verified hours letter. They have ${ctx.hours} approved so far.`,
+    `${ctx.name} asked for an hours letter. They have ${ctx.hours} approved so far.`,
     "Nothing is sent to them until you look it over and approve it.",
   ], { url: ctx.url, label: "Review the request" });
   return { subject: `${ctx.name} asked for an hours letter`, ...body };

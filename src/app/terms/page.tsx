@@ -66,7 +66,7 @@ export default function TermsPage() {
       <h2>Your information</h2>
       <p>
         What you put into CivicKettle stays yours. You give us permission to store and process it only as needed to run the service for you. How personal information is handled is described in the <a href="/privacy">Privacy Policy</a>.
-        Coordinators can export volunteer lists, event summaries and hours as spreadsheet files at any time.
+        Coordinators can export volunteer lists, event summaries and hours as spreadsheet files from the workspace whenever the service is running.
       </p>
 
       <h2>Stopping</h2>

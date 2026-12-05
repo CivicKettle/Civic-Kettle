@@ -68,7 +68,7 @@ export default function SignupForm({ token, shifts, tz, error, prefillShift }: P
                   <label>Parent or guardian name<input name="guardian_name" type="text" required maxLength={80} /></label>
                   <label>Parent or guardian email <span>Confirmation and reminders go here</span><input name="email" type="email" required inputMode="email" /></label>
                   <label>Parent or guardian mobile <span>Optional, so the organizer can reach you</span><input name="guardian_phone" type="tel" inputMode="tel" pattern="[0-9()+\-. ]{10,20}" title="10-digit phone number" placeholder="949 555 0100" /></label>
-                  <label className="pv-check"><input type="checkbox" name="guardian_consent" value="yes" required /> I am this volunteer&apos;s parent or guardian and I consent to this sign-up.</label>
+                  <label className="pv-check"><input type="checkbox" name="guardian_consent" value="yes" required /> I am this volunteer&apos;s parent or guardian. I consent to this sign-up and agree to the Terms and Privacy Policy on their behalf.</label>
                 </>
               )}
               {error && <p className="pv-error">{decodeURIComponent(error)}</p>}

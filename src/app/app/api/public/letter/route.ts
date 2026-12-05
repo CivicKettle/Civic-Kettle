@@ -9,7 +9,7 @@ import { siteUrl } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-/** Public: a volunteer asks for a verified hours letter. Nothing is issued until a coordinator approves it. */
+/** Public: a volunteer asks for an hours letter. Nothing is issued until a coordinator approves it. */
 export async function POST(request: NextRequest) {
   const form = await request.formData();
   const token = String(form.get("token") || "");

@@ -21,9 +21,9 @@ export default function PrivacyPage() {
         <h2>The short version</h2>
         <ul>
           <li><strong>We collect what a sign-up sheet needs.</strong> A name, an email, the shift, and when someone checked in and out.</li>
-          <li><strong>Only the organization you signed up with sees it.</strong> Other organizations can&apos;t.</li>
+          <li><strong>Among organizations, only the one you signed up with sees it.</strong> The companies that run our systems, and anyone you give an hours letter to, are covered below.</li>
           <li><strong>We never sell it or use it for ads.</strong> There are no advertising trackers anywhere on CivicKettle.</li>
-          <li><strong>Volunteers are never tracked.</strong> Sign-up and check-in pages have no analytics on them.</li>
+          <li><strong>No analytics or advertising trackers on volunteer pages.</strong> One cookie remembers your sign-up so check-in takes one tap, and that is all it does.</li>
           <li><strong>You can stop emails or have your information deleted.</strong> Every email has the link, and you can write to us at any time.</li>
         </ul>
       </div>
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
         <div role="row"><span role="cell" /><span role="cell">The times you checked in and out, and the hours that result.</span><span role="cell">So the organization can record and report volunteer hours.</span></div>
         <div role="row"><span role="cell" /><span role="cell">If you ask for an hours letter: a record of that letter, with your name, email, the hours and dates on it, and its code.</span><span role="cell">So the letter can be issued and later checked.</span></div>
         <div role="row"><span role="cell"><strong>Volunteers under 18</strong></span><span role="cell">That the volunteer is under 18 (no birthdate), plus a parent or guardian&apos;s name, email and consent, and the adult&apos;s mobile number if they choose to give one. A volunteer aged 13 to 17 can also give their own mobile number.</span><span role="cell">So an adult makes the sign-up and receives the emails.</span></div>
-        <div role="row"><span role="cell"><strong>Coordinators</strong></span><span role="cell">Email and password. The password is stored in scrambled form, so nobody at CivicKettle can read it.</span><span role="cell">To sign you in.</span></div>
+        <div role="row"><span role="cell"><strong>Coordinators</strong></span><span role="cell">Email and password. The password is stored by our sign-in provider as a one-way scramble, never as readable text.</span><span role="cell">To sign you in.</span></div>
         <div role="row"><span role="cell" /><span role="cell">Your organization&apos;s name, time zone and contact email, and the events, shifts, notes and messages you create.</span><span role="cell">To run your workspace.</span></div>
         <div role="row"><span role="cell" /><span role="cell">If you issue hours letters: your organization&apos;s mailing address and phone, and the name and title of the person who approves them.</span><span role="cell">To print on the letter.</span></div>
         <div role="row"><span role="cell" /><span role="cell">Any feedback note you send us from your workspace.</span><span role="cell">So we can read it and reply.</span></div>
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
       <ul>
         <li><strong>The organization you signed up with.</strong> Its coordinators see your sign-up, contact details, attendance and hours. When you sign up, that organization decides how it uses the information, and its email address is at the bottom of every sign-up page and every email.</li>
         <li><strong>The companies that run our systems</strong>, only so they can provide them: Supabase (database and sign-in), Vercel (website hosting), Resend (email delivery), GitHub (a private nightly backup copy of the database), Google (the Gmail inbox where messages sent to us arrive) and PostHog (visit counts, described below). They may process information in the United States and other countries where they operate.</li>
-        <li><strong>Anyone you give an hours letter to.</strong> If you ask for a letter confirming your hours and the organization approves it, the letter carries a code. A person who has that code can open a page showing your name, the organization, your hours and the dates, so they can check the letter is real. The code is twelve random characters, the page is kept out of search engines, and nobody can find it without the code. Before a letter is requested, the person asking is told this and has to agree. The organization can cancel a letter at any time.</li>
+        <li><strong>Anyone you give an hours letter to.</strong> If you ask for a letter confirming your hours and the organization approves it, the letter carries a code. A person who has that code can open a page showing your name, the organization, your hours and the dates, so they can check the letter is real. Anyone who has the code can open that page, so give the letter only to people you want to see it. The code is twelve random characters and the page is kept out of search engines, so it cannot be found by guessing or searching. Before a letter is requested, the person asking is told this and has to agree. The organization can cancel a letter at any time.</li>
         <li><strong>Authorities</strong>, if the law requires it.</li>
       </ul>
       <p>We don&apos;t sell or rent personal information, we don&apos;t show ads, and we don&apos;t use volunteer contact details to promote anything.</p>
@@ -88,8 +88,8 @@ export default function PrivacyPage() {
 
       <h2>Security</h2>
       <p>
-        Information travels over an encrypted connection, passwords are stored in scrambled form, and the database enforces that each organization&apos;s coordinators can reach only their own records. No system is perfectly secure.
-        If we learn of a breach affecting your information, we&apos;ll tell the affected organizations and people as the law requires.
+        Information travels over an encrypted connection, passwords are stored as a one-way scramble, and the database is set up so that each organization&apos;s coordinators can reach only their own records. No system is perfectly secure.
+        If we discover a security incident that may have exposed personal information, we will tell the affected organizations without unreasonable delay and give them what they need to respond. We will notify affected people and authorities where the law requires it.
       </p>
 
       <h2>Changes to this policy</h2>
