@@ -8,7 +8,7 @@ type State = { status: "idle" | "sending" | "sent" | "error"; message?: string; 
  * The whole way in: type an email, get a link, open it. Works the same for a
  * new organization and for a coordinator coming back.
  */
-export default function StartForm({ tone = "dark", id }: { tone?: "dark" | "light"; id: string }) {
+export default function StartForm({ tone = "dark", id, label = "Start free trial" }: { tone?: "dark" | "light"; id: string; label?: string }) {
   const [state, setState] = useState<State>({ status: "idle" });
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -44,7 +44,7 @@ export default function StartForm({ tone = "dark", id }: { tone?: "dark" | "ligh
       <div className="hm-start-row">
         <label className="ck-hidden" htmlFor={id}>Your email</label>
         <input id={id} name="email" type="email" required autoComplete="email" inputMode="email" placeholder="Your email" defaultValue={state.email} />
-        <button type="submit" disabled={sending}>{sending ? "Sending…" : "Start free trial"}</button>
+        <button type="submit" disabled={sending}>{sending ? "Sending…" : label}</button>
       </div>
       {state.status === "error" && <p className="hm-start-error" role="alert">{state.message}</p>}
     </form>

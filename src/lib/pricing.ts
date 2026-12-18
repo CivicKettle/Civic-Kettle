@@ -10,3 +10,11 @@ export const PRICE_YEARLY = "$150 a year";
  * To end the pilot early or extend it, change this one date.
  */
 export const PILOT_UNTIL = "2027-02-28";
+
+/** The pilot's last day written out, for example "February 28, 2027". */
+export const PILOT_DAY = new Date(`${PILOT_UNTIL}T12:00:00-08:00`).toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", year: "numeric", month: "long", day: "numeric" });
+
+/** True until midnight Pacific at the end of the pilot's last day. */
+export function pilotOpen(now: number = Date.now()): boolean {
+  return now <= new Date(`${PILOT_UNTIL}T23:59:59-08:00`).getTime();
+}

@@ -3,7 +3,10 @@ import SiteFooter from "@/components/SiteFooter";
 import StartForm from "@/components/StartForm";
 import QRCode from "qrcode";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, LOCATION } from "@/lib/contact";
-import { TRIAL_DAYS } from "@/lib/pricing";
+import { PILOT_DAY, TRIAL_DAYS, pilotOpen } from "@/lib/pricing";
+
+/** Rebuilt hourly, so the pilot wording switches back to the trial wording on its own when the pilot ends. */
+export const revalidate = 3600;
 
 /** Sample sign-ups for the illustration at the top of the page. */
 const SHEET = [
@@ -22,6 +25,7 @@ const DASH = [
 ];
 
 export default async function Home() {
+  const pilot = pilotOpen();
   let chip = 0;
   // A real, scannable code for the illustration. It opens this site.
   const qr = await QRCode.toString("https://civickettle.com", { type: "svg", margin: 0, color: { dark: "#2b3c30", light: "#0000" } });
@@ -202,10 +206,12 @@ export default async function Home() {
           <dl className="hm-faq" aria-label="Common questions">
             <div><dt>Do volunteers need an app or an account?</dt><dd>No. They open your link, pick a shift, and enter a name and email. It works on any phone.</dd></div>
             <div><dt>How do I know who actually showed up?</dt><dd>Volunteers confirm the day before, then scan a QR code at the door to check in and out. You see who confirmed, who came, who was on time, and who didn&apos;t show.</dd></div>
-            <div><dt>What does it cost?</dt><dd>Volunteers never pay. Organizations get a {TRIAL_DAYS} day free trial, then it is $19 a month, or $150 a year. No card to start, and nothing is charged automatically.</dd></div>
+            <div><dt>What does it cost?</dt><dd>{pilot
+              ? `Volunteers never pay. CivicKettle is in a free pilot through ${PILOT_DAY}, with everything included. After the pilot it is $19 a month, or $150 a year, and only if you choose to continue. No card to start, and nothing is charged automatically.`
+              : `Volunteers never pay. Organizations get a ${TRIAL_DAYS} day free trial, then it is $19 a month, or $150 a year. No card to start, and nothing is charged automatically.`}</dd></div>
             <div><dt>Can I get a record of everyone&apos;s hours?</dt><dd>Yes. Hours are counted from check-in to check-out. You approve them and export a spreadsheet for grants, school service hours or your own records.</dd></div>
             <div><dt>Is our volunteers&apos; information safe?</dt><dd>It goes only to your organization. It is never sold or used for ads, and it is deleted on request. The details are in the <a href="/privacy">Privacy Policy</a>.</dd></div>
-            <div><dt>How do I cancel?</dt><dd>Open Settings and press Cancel subscription. No contract, no phone call. During the free trial there is nothing to cancel, because we never ask for a card.</dd></div>
+            <div><dt>How do I cancel?</dt><dd>Open Settings and press Cancel subscription. No contract, no phone call. During the free {pilot ? "pilot" : "trial"} there is nothing to cancel, because we never ask for a card.</dd></div>
           </dl>
         </section>
 
@@ -214,11 +220,11 @@ export default async function Home() {
             <div className="hm-ticket-stub">
               <p className="hm-price"><strong>$19</strong><span>a month</span></p>
               <p className="hm-price-year">or <strong>$150 a year</strong>, which is 34% off</p>
-              <p>Free for the first {TRIAL_DAYS} days. One plan, everything included. No card to start, no contract, cancel any time.</p>
+              <p>{pilot ? `Free through ${PILOT_DAY} during our pilot.` : `Free for the first ${TRIAL_DAYS} days.`} One plan, everything included. No card to start, no contract, cancel any time.</p>
             </div>
             <div className="hm-ticket-body">
               <h2 id="pricing-title">Start with your email.</h2>
-              <StartForm id="start-bottom" tone="light" />
+              <StartForm id="start-bottom" tone="light" label={pilot ? "Start free" : "Start free trial"} />
             </div>
           </div>
           <p className="hm-questions">Questions? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or call <a href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</a>. Already use CivicKettle? <a href="/app">Sign in</a>. By starting you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
